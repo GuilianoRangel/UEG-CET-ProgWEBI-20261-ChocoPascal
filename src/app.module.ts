@@ -5,17 +5,20 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { DatabaseModule } from './shared/database/typeorm.module';
 import { UsersModule } from './modules/users/users.module';
-
+import { OrdersModule } from './modules/orders/orders.module';
 
 @Module({
   imports: [
-    DatabaseModule, UsersModule,
+    DatabaseModule,
+    UsersModule,
+    OrdersModule,
 
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'public'),
       serveRoot: '/', // opcional
-    }),],
+    }),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}
